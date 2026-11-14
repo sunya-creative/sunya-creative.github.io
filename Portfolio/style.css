@@ -164,6 +164,9 @@ a, button {
 }
 
 @media (max-width: 768px) {
+    .header__logo-last {
+        display: none;
+    }
     .section-container {
         padding: 69px 24px 115px 24px; /* Reduced top padding to 69px (60% of 115px) */
         border-left: none;
@@ -901,6 +904,12 @@ a, button {
     }
     .project-row__arrow {
         display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-row__left {
+        max-width: 100%;
     }
 }
 

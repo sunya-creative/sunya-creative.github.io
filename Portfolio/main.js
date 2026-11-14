@@ -1042,20 +1042,31 @@ class TextScrambler {
 const scrambleElements = document.querySelectorAll(".text-scramble");
 scrambleElements.forEach((el) => {
     const originalText = el.getAttribute("data-text") || el.innerText;
+    const mobileText = el.getAttribute("data-mobile-text");
     const hoverText = el.getAttribute("data-hover-text");
     const scrambler = new TextScrambler(el);
+
+    const getTargetText = () => (mobileText && window.innerWidth <= 768) ? mobileText : originalText;
 
     if (hoverText) {
         el.addEventListener("mouseenter", () => {
             scrambler.setText(hoverText);
         });
         el.addEventListener("mouseleave", () => {
-            scrambler.setText(originalText);
+            scrambler.setText(getTargetText());
         });
     } else {
         el.addEventListener("mouseenter", () => {
-            scrambler.setText(originalText);
+            scrambler.setText(getTargetText());
         });
+    }
+
+    if (mobileText) {
+        const syncMobileText = () => {
+            el.innerText = getTargetText();
+        };
+        syncMobileText();
+        window.addEventListener("resize", syncMobileText);
     }
 });
 

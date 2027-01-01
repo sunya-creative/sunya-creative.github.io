@@ -1,3 +1,32 @@
+// 0. Media Slots for new projects (single place to assign files)
+// src가 비어 있으면 회색 박스와 note가 표시되고, 파일 경로를 지정하면 실제 이미지·영상으로 교체됩니다.
+// 배치와 지정 전 박스 비율은 imageMetadata의 ars를 따르며, 파일 지정 후에는 실제 원본 비율로 자동 조정됩니다.
+const mediaSlots = {
+    // AP BEAUTY BRAND ASSETS
+    "ASSET-THUMB": { note: "브랜드 패턴 대표 이미지", src: "asset/ap_beauty_assets/thumb.webp" },
+    "ASSET-01": { type: "video", note: "모티프에서 패턴으로 확장되는 영상", src: "asset/ap_beauty_assets/asset_01.mp4", autoplay: true },
+    "ASSET-02": { note: "원형 모티프 SVG", src: "asset/ap_beauty_assets/asset_02.svg", fixedFrame: true },
+    "ASSET-03": { note: "반복·조합 패턴 SVG", src: "asset/ap_beauty_assets/asset_03.svg", fixedFrame: true },
+    "ASSET-04": { note: "홀리데이 쇼핑백·선물박스", src: "asset/ap_beauty_assets/asset_04.webp" },
+    "ASSET-05": { note: "별 형태 참 디테일", src: "asset/ap_beauty_assets/asset_05.webp" },
+    "ASSET-06": { note: "캠페인 전체 구성 (네이비 배경)", src: "asset/ap_beauty_assets/asset_06.webp" },
+    "ASSET-07": { note: "실버 제품·투명 별 클로즈업", src: "asset/ap_beauty_assets/asset_07.webp" },
+    "ASSET-08": { note: "Astral Peak 별 형태 탑뷰", src: "asset/ap_beauty_assets/asset_08.webp" },
+    "ASSET-09": { note: "Astral Peak 캔들 3개 사선", src: "asset/ap_beauty_assets/asset_09.webp" },
+    // MBS
+    "MBS-THUMB": { note: "MBS 대표 썸네일", src: "asset/promotion_mbs/la_se_02.jpg" },
+    "OY-01": { note: "올영픽 대표 매대 전경", src: "asset/promotion_mbs/hera_oypick_01.webp" },
+    "OY-02": { note: "매대 3D 시안", src: "asset/promotion_mbs/hera_oypick_02.webp" },
+    "OY-03": { note: "원천 제품 이미지", src: "asset/promotion_mbs/hera_oypick_03.webp", showId: true },
+    "OY-04": { note: "최종 제품 포함 Spotlight 비주얼", src: "asset/promotion_mbs/hera_oypick_04.webp", showId: true },
+    "OY-05": { note: "그린 커튼·하트 스포트라이트 배경", src: "asset/promotion_mbs/hera_oypick_05.webp", showId: true },
+    // PROMOTION
+    "PROMO-THUMB": { note: "PROMOTION 대표 썸네일", src: "asset/promotion_mbs/promotion_thumb.webp" },
+    "HOL-01": { note: "홀리데이 대표 매장 전경", src: "asset/promotion_mbs/hera_holiday_01.webp" },
+    "HOL-02": { note: "글로리파이어 전체", src: "asset/promotion_mbs/hera_holiday_02.webp" },
+    "HOL-03": { note: "기프트존 전체", src: "asset/promotion_mbs/hera_holiday_03.webp" }
+};
+
 // Refined Image Metadata (Inlined to avoid CORS)
 const imageMetadata = {
     "ap_beauty_wordmark": {
@@ -304,22 +333,75 @@ const imageMetadata = {
             "ars": [2.3343]
         }
     },
-    "promotion_mbs": {
+    "ap_beauty_assets": {
         "2": {
+            "type": "grid",
+            "photos": [
+                "ASSET-01",
+                "ASSET-02",
+                "ASSET-03"
+            ],
+            "ars": [1.9672, 1.3333, 1.3333],
+            "rows": [[0], [1, 2]]
+        },
+        "3": {
+            "type": "grid",
+            "photos": [
+                "ASSET-04",
+                "ASSET-05"
+            ],
+            "ars": [0.7948, 0.7558]
+        },
+        "4": {
+            "type": "grid",
+            "photos": [
+                "ASSET-06",
+                "ASSET-07"
+            ],
+            "ars": [0.7447, 0.7524]
+        },
+        "5": {
+            "type": "grid",
+            "photos": [
+                "ASSET-08",
+                "ASSET-09"
+            ],
+            "ars": [0.799, 0.7959]
+        }
+    },
+    "mbs": {
+        "2": {
+            "type": "grid",
+            "photos": [
+                "OY-01",
+                "OY-02"
+            ],
+            "ars": [0.6534, 1.3147]
+        },
+        "3": {
+            "type": "source-to-visual",
+            "photos": [
+                "OY-03",
+                "OY-04",
+                "OY-05"
+            ],
+            "ars": [0.8, 1.4995, 2.1419]
+        },
+        "4": {
             "type": "single",
             "photos": [
                 "asset/promotion_mbs/la_se_03.jpg"
             ],
             "ars": [2.3048]
         },
-        "3": {
+        "5": {
             "type": "single",
             "photos": [
                 "asset/promotion_mbs/la_se_dubai_gondola.png"
             ],
             "ars": [1.6333]
         },
-        "4": {
+        "6": {
             "type": "split-1-3",
             "photos": [
                 "asset/promotion_mbs/la_se_kingscross_left.png",
@@ -329,7 +411,7 @@ const imageMetadata = {
             ],
             "ars": [1.1459, 1.5069, 1.5192, 1.3375]
         },
-        "5": {
+        "7": {
             "type": "split-1-subgrid",
             "photos": [
                 "asset/promotion_mbs/la_se_westfield_left.png",
@@ -339,14 +421,14 @@ const imageMetadata = {
             ],
             "ars": [0.8906, 1.4932, 0.7077, 0.7316]
         },
-        "6": {
+        "8": {
             "type": "single",
             "photos": [
                 "asset/promotion_mbs/la_se.png"
             ],
             "ars": [1.4181]
         },
-        "7": {
+        "9": {
             "type": "split-3col-leftstacked",
             "photos": [
                 "asset/promotion_mbs/la_se_mbs_left_top.png",
@@ -355,8 +437,25 @@ const imageMetadata = {
                 "asset/promotion_mbs/la_se_mbs_right.png"
             ],
             "ars": [1.4150, 1.4286, 0.4294, 0.8074]
+        }
+    },
+    "promotion": {
+        "2": {
+            "type": "single",
+            "photos": [
+                "HOL-01"
+            ],
+            "ars": [1.7953]
         },
-        "8": {
+        "3": {
+            "type": "grid",
+            "photos": [
+                "HOL-02",
+                "HOL-03"
+            ],
+            "ars": [0.6935, 0.8016]
+        },
+        "4": {
             "type": "grid",
             "photos": [
                 "asset/promotion_mbs/page_2_img_2.jpg",
@@ -364,7 +463,7 @@ const imageMetadata = {
             ],
             "ars": [0.6671, 0.6667]
         },
-        "9": {
+        "5": {
             "type": "grid",
             "photos": [
                 "asset/promotion_mbs/pm_09_highres.jpg",
@@ -552,7 +651,8 @@ const projectData = {
         title: "AP BEAUTY WORDMARK",
         period: "2025.11 - 2026.05",
         role: "AP BEAUTY 워드마크 및 브랜드 로고 시스템 개발",
-        desc: "브랜드 인지도를 높이고 다양한 접점에서 일관되게 활용할 수 있는 로고 시스템을 구축",
+        scope: "워드마크 개발 방향 수립부터 로고 구조 설계 및 디자인 시스템 구축까지 전 과정을 직접 수행했습니다.",
+        desc: "브랜드 인지도를 높이고 다양한 접점에서 일관되게 활용할 수 있는 로고 시스템을 구축했습니다.",
         tasks: [
             "브랜드 접점 확장과 실제 사용 환경을 고려한 워드마크 개발 방향 수립",
             "기존 AP 모노그램과 AP BEAUTY 브랜드명을 연결하는 로고 구조 개발",
@@ -564,19 +664,23 @@ const projectData = {
             { label: "로고 시스템 구축", val: 100 }
         ],
         accentColor: "#E5C158",
-        slidesCount: 2
+        slidesCount: 2,
+        storyLinks: {
+            2: "https://design.amorepacific.com/work/2026/ap-beauty/wordmark/"
+        }
     },
     ap_beauty: {
         cat: "VMD (DS, MALL, POP-UP)",
         title: "AP BEAUTY REBRANDING",
         period: "2023.07 - Present",
         role: "AP브랜드 리브랜딩 신규 S.I. 백화점, 몰타입 VMD",
+        scope: "신규 공간 아이덴티티 개발 과정에서 브랜드 컨셉을 반영한 VMD 디자인 방향을 정립했습니다. VMD와 매장 오브제를 디자인하고, 국내외 매장 유형별 디자인 전개를 통해 글로벌 VMD 가이드를 구축했습니다.",
         desc: "2023년부터 AP BEAUTY 리브랜딩 프로젝트에 참여하여, 브랜드의 기술력과 고효능 이미지를 전달하는 신규 공간 아이덴티티와 VMD 디자인을 수행했습니다. 혁신적 기술, 독자 개발 성분, 압도적 효능이라는 브랜드의 핵심 가치를 바탕으로 ‘미래피부연구소’를 공간 컨셉으로 설정하고, 다양한 매장 환경에서도 일관되게 적용할 수 있는 디자인 기준을 정립했습니다. 경계와 모서리를 최소화한 곡선형 구조와 화이트 톤, 금속 소재를 활용해 이성적이고 정교한 이미지를 강조했으며, IMC의 클리니컬 시술 이미지를 입체적인 오브제와 디스플레이로 재해석해 과학적 전문성과 시각적 차별성을 강화했습니다. 주요 제품 라인에는 정제된 모듈형 진열 구조를 적용하여 공간과 제품이 자연스럽게 연결되면서도 제품이 중심적으로 인지되도록 구성했습니다. 개발된 공간 아이덴티티를 백화점, 몰, 팝업 등 국내외 매장에 확장하고, 일관된 브랜드 경험을 구현할 수 있는 글로벌 VMD 가이드를 구축했습니다.",
         tasks: [
             "신규 럭셔리 브랜드 런칭을 위한 공간 디자인 기획",
             "브랜드 핵심 가치를 반영한 공간 디자인 기획",
-            "클리니컬 시술 이미지를 강조하고 시각적 차별화 강화",
-            "IMC 시술 이미지를 입체적으로 시각화",
+            "클리니컬 시술 이미지 강조 및 시각적 차별화 강화",
+            "IMC 시술 이미지의 입체적 시각화",
             "브랜드를 대표할 수 있는 오브제 디자인",
             "글로벌 매장 확산을 위한 브랜드 아이덴티티 확립"
         ],
@@ -587,6 +691,12 @@ const projectData = {
         ],
         accentColor: "#E5C158", // Luxury Gold
         slidesCount: 23,
+        slideGaps: { 20: "100px" },
+        storyLinks: {
+            3: "https://design.amorepacific.com/work/2024/ap-beauty/beauty-new-s-i-design/",
+            12: "https://design.amorepacific.com/work/2026/ap-beauty/si-design-upgrade/",
+            21: "https://design.amorepacific.com/work/2026/ap-beauty/retail-design-for-the-launch-of-rejuvenating-booster-shot-md-serum/"
+        },
         designPoints: {
             7: "클리니컬 시술 이미지를 입체적인 VMD로 재해석하여 브랜드의 과학적 전문성과 시각적 차별성을 강화했습니다.",
             8: "경계와 모서리를 절제한 유기적 구조에 화이트 톤과 메탈 소재를 적용하여 이성적이고 정제된 이미지를 구현했습니다.",
@@ -615,11 +725,38 @@ const projectData = {
             "홍콩 소고백화점 팝업 (2주/2026년 4월 오픈)"
         ]
     },
+    ap_beauty_assets: {
+        cat: "BRAND IDENTITY / GRAPHIC",
+        title: "AP BEAUTY BRAND ASSETS",
+        period: "2026.04 - 2026.08",
+        role: "AP BEAUTY 브랜드 모티프 및 패턴 개발",
+        scope: "브랜드 모티프와 패턴의 기획부터 디자인 개발까지 전 과정을 직접 수행했습니다. 이후 다른 담당자들이 제작한 디자인 응용 및 적용 결과물은 브랜드 자산의 활용 사례로 수록했습니다.",
+        desc: "AP BEAUTY를 대표하는 고유의 그래픽 자산을 구축하기 위해 브랜드 모티프와 패턴을 개발했습니다.\n브랜드의 세 가지 핵심 가치인 기술·성분·효능의 상호작용을 의미하는 ‘RETRINITY’를 바탕으로, 삼각형이 서로 결합하는 기하학적 모티프를 디자인했습니다. 삼각형의 세 꼭짓점에서 방사되는 선의 교차와 중첩을 통해 정교하면서도 유동적인 형태를 구현하고, 이를 반복과 조합이 가능한 패턴으로 확장했습니다.\n개발된 디자인 자산은 2026년 홀리데이 패키지에 처음 적용되었으며, 이후 캠페인 비주얼과 영상, 입체적인 캔들 오브제 등 다양한 매체와 형태로 확장되어 일관된 브랜드 아이덴티티를 전달하는 시각 언어로 활용되었습니다.",
+        tasks: [
+            "브랜드 그래픽 자산 개발 방향 수립",
+            "브랜드 핵심 가치를 반영한 모티프 디자인",
+            "기하학적 구조를 활용한 패턴 디자인 개발",
+            "다양한 브랜드 접점으로 확장 가능한 그래픽 자산 구축"
+        ],
+        contribution: [
+            { label: "디자인 기획", val: 100 },
+            { label: "모티프 및 패턴 디자인 개발", val: 100 }
+        ],
+        accentColor: "#E5C158",
+        slidesCount: 5,
+        designPoints: {
+            2: "AP BEAUTY의 세 가지 핵심 가치인 기술·성분·효능의 상호작용을 삼각 구조와 방사되는 선으로 시각화하여 기하학적 브랜드 모티프를 개발했습니다. 서로 다른 방향의 선이 교차하고 중첩되는 모티프를 반복·조합하여 시각적 깊이와 움직임을 형성하고, 다양한 매체에 적용 가능한 브랜드 패턴으로 확장했습니다.",
+            3: "개발된 브랜드 패턴은 2026년 AP BEAUTY 홀리데이 쇼핑백과 선물 패키지에 처음 적용되었으며, 패턴에서 추출한 별 형태는 참 오너먼트로 확장되었습니다.",
+            4: "브랜드 모티프와 패턴은 홀리데이 캠페인 비주얼 및 영상의 그래픽 요소로 활용되었으며, 빛과 입체적인 형태를 통해 브랜드의 정교하고 미래지향적인 이미지를 전달했습니다.",
+            5: "평면의 그래픽 자산은 Hástable이 디자인한 ‘Astral Peak’ 캔들에 입체적인 조형 언어로 재해석되어, 브랜드의 시각적 자산이 감각적인 오브제로 확장되었습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; text-transform: none; margin-top: 12px; font-weight: normal;\">Object Design & Direction: Hástable</span>"
+        }
+    },
     laneige_si: {
         cat: "VMD (DS, MALL) / PACKAGING / VISUAL",
         title: "LANEIGE New S.I.",
         period: "2021.01 - 2023.06",
         role: "라네즈 신규 S.I. 백화점, 몰타입 VMD",
+        scope: "신규 S.I.의 VMD 방향을 정립하고, 글로벌 매장의 진열 구조와 그래픽, 아트 콘텐츠 및 패키지를 디자인했습니다.",
         desc: "라네즈 신규 S.I. 프로젝트에 참여하여 글로벌 공간 아이덴티티를 구축하고, 제품 진열과 고객 경험을 개선하는 VMD 디자인을 수행했습니다. 다양한 제품군과 국가별 운영 환경을 고려해 정보 전달이 명확하면서도 현지 운영이 용이한 확장형 진열 시스템을 개발했습니다. 메이크업 집기는 제품 특성에 따라 카테고리를 구분하고 구조와 비주얼 그래픽을 개선해 직관적인 제품 탐색을 유도했으며, 이후 교체가 쉬운 모듈형 구조로 발전시켜 유지관리 효율을 높였습니다. 아트 콘텐츠 존은 신진 작가의 작품과 제품이 자연스럽게 조화를 이루면서도 콘텐츠 변경에 유연하게 대응할 수 있도록 설계했습니다. 패키지에는 친환경 소재를 적용하고 구조와 규격을 최적화해 자재 사용을 줄였습니다. 이를 통해 국내외 매장에 일관된 브랜드 경험을 구현하고, 운영 효율과 지속가능성을 고려한 글로벌 VMD 시스템을 구축했습니다.",
         tasks: [
             "신규 S.I. 개발을 통한 라네즈의 새로운 공간 이미지 구축",
@@ -646,7 +783,7 @@ const projectData = {
             7: "작가의 작품과 라네즈 제품이 하나의 장면처럼 자연스럽게 어우러지면서도, 작품 교체에 유연하게 대응할 수 있는 전시 구조를 개발했습니다.<br>국내 신진 작가와의 협업을 통해 라네즈의 창의적인 브랜드 이미지를 전달하는 차별화된 아트 집기를 완성했습니다.",
             8: "제품의 핵심 베네핏을 중심으로 진열 체계를 재구성하고, 카테고리별 조닝이 명확하게 인지되도록 공간 구조와 VMD를 연계했습니다.",
             9: "글로벌 현지 팀이 매장 환경에 맞춰 세트와 제품을 쉽고 일관되게 진열할 수 있도록 구성 요소와 운영 방식을 표준화했습니다.",
-            10: "재생지와 FSC 지류를 사용하여 친환경적인 요소를 반영하고, 가장 효율적인 사이즈를 계산하여 지류 사용을 최소화하였습니다.<br>확대된 로고와 리본 컬러 플레이를 활용해 원거리 주목도를 높이고, 라네즈 특유의 생동감 있는 브랜드 이미지를 강조했습니다."
+            10: "재생지와 FSC 지류를 사용하여 친환경적인 요소를 반영하고, 가장 효율적인 사이즈를 계산하여 지류 사용을 최소화했습니다.<br>확대된 로고와 리본 컬러 플레이를 활용해 원거리 주목도를 높이고, 라네즈 특유의 생동감 있는 브랜드 이미지를 강조했습니다."
         },
         stores: [
             "대만 Chungyo 백화점 (22년 1월 오픈)",
@@ -665,6 +802,7 @@ const projectData = {
         title: "LANEIGE FLAGSHIP STORE",
         period: "2020.01 - 2020.12",
         role: "라네즈 명동 플래그십스토어 VMD",
+        scope: "고객 경험을 고려해 동선과 제품 탐색 방식을 기획하고, 체험형 VMD와 브랜드 오브제를 개발했습니다.",
         desc: "라네즈 명동 플래그십 스토어 리뉴얼 프로젝트에서 브랜드 정체성을 강화하고 고객의 제품 탐색과 체험 경험을 개선하는 VMD 디자인을 수행했습니다. 기존의 라인별 제품 진열 방식이 아닌 피부 유형과 고민을 기준으로 제품을 재구성하고, 직원의 도움 없이도 제품의 기능과 차이를 직관적으로 이해할 수 있는 네비게이션 시스템을 개발했습니다. 입구의 메인 아일랜드에는 라네즈의 5대 핵심 제품을 Water Scene 오브제와 함께 구성하여 수분 기능성 브랜드의 이미지를 시각적으로 강화했습니다. 또한 제품의 제형, 향, 질감을 직접 경험할 수 있도록 체험 요소를 확장하여 브랜드 철학과 제품 효능을 오감으로 전달했습니다. 온라인 쇼핑에 익숙한 고객의 행동 패턴을 반영하여 매장 곳곳에 전제품 주문서를 배치하고, 제품을 직접 들고 이동하거나 쇼핑 바구니를 사용하지 않아도 편리하게 구매할 수 있는 환경을 구축했습니다. 이를 통해 체험과 구매 기능을 분리하여 고객이 제품 경험에 더욱 집중할 수 있도록 설계했습니다. 또한 제품을 체험하며 머물 수 있는 휴식 공간을 마련해 매장을 단순한 판매 공간이 아닌 브랜드를 온전히 경험하는 공간으로 확장했습니다. 결과적으로 제품 탐색, 체험, 구매, 휴식이 자연스럽게 연결되는 통합적인 플래그십 스토어 고객 경험을 구축했습니다.",
         tasks: [
             "고객의 취향과 쇼핑 행태를 분석한 VMD 디자인",
@@ -692,14 +830,15 @@ const projectData = {
         title: "ARITAUM SHANGHAI",
         period: "2019.01 - 2020.01",
         role: "아리따움 상해 플래그십스토어 VMD",
+        scope: "중화권 고객 특성을 반영한 멀티브랜드 스토어 디자인을 기획하고 S.I., 매장 그래픽 및 패키지를 개발했습니다.",
         desc: "아리따움 상하이 플래그십 스토어 프로젝트에서 중국 밀레니얼 고객의 취향과 쇼핑 행태를 반영한 현지화 VMD 및 공간 디자인을 수행했습니다. 40여 개 브랜드를 하나의 매장에 통합하면서도 차별화된 멀티브랜드 경험을 제공하는 공간을 구축했습니다. 현지 고객의 소비 행태 분석을 통해 제품 구매뿐 아니라 체험, 체류, 콘텐츠 제작이 함께 이루어지는 흐름에 주목했습니다. 이를 바탕으로 ‘Tea Time Pleasure’ 컨셉을 설정하고, 카페처럼 머물며 뷰티를 경험할 수 있는 공간을 기획했습니다. 매장에는 좌석형 테이블을 배치해 제품 테스트와 터치업이 가능하도록 했으며, 메뉴판 형식의 제품 정보 시스템으로 브랜드 정보를 직관적으로 전달했습니다. 매장 안쪽에는 각기 다른 테마의 부스를 조성해 고객이 자연스럽게 공간 깊숙이 이동하도록 유도했습니다. 포토제닉한 배경과 조명을 적용하여 고객과 KOL이 사진 촬영이나 SNS Live를 진행할 수 있는 콘텐츠 공간으로 활용할 수 있도록 설계했습니다. 중국 카메라 앱 환경에서의 시각적 효과를 고려해 파스텔 핑크를 주조색으로 선정하고, 카페 오브제를 적용해 공간 아이덴티티를 완성했습니다. 이를 통해 탐색, 체험, 휴식, 콘텐츠 제작이 자연스럽게 연결되는 고객 경험을 구축하고, 멀티브랜드 스토어 운영을 위한 공간 아이덴티티 및 S.I. 가이드를 정립했습니다.",
         tasks: [
             "중국 현지화를 위한 고객 분석 및 디자인 기획",
             "멀티브랜드스토어 구축 및 개발을 위한 신규 S.I. 가이드 작업",
             "밀레니얼 고객의 취향과 트렌드를 반영한 디자인 전개",
-            "앉을 수 있는 매장으로 구성하여 체류시간 증대에 기여함",
-            "고객 및 왕홍들이 SNS Live를 진행할 수 있도록 구성",
-            "무드를 연출하기 위한 소품과 그래픽, 패키지 등을 개발"
+            "앉을 수 있는 매장 구성을 통한 체류시간 증대",
+            "고객 및 왕홍들의 SNS Live 진행이 가능한 공간 구성",
+            "무드 연출을 위한 소품과 그래픽, 패키지 등 개발"
         ],
         contribution: [
             { label: "디자인 기획 및 S.I. 정립", val: 80 },
@@ -708,10 +847,13 @@ const projectData = {
         ],
         accentColor: "#F87171", // Millennial Rose Pink
         slidesCount: 9,
+        storyLinks: {
+            2: "https://design.amorepacific.com/work/2020/aritaum/aritaum-shanghai/"
+        },
         designPoints: {
             3: "중국 소비자가 사용하는 카메라 앱의 필터 환경에서 컬러 표현을 검토하고, 가장 부드럽고 매력적으로 보이는 파스텔 핑크를 공간의 주조색으로 선정했습니다.",
             4: "‘Tea Time Pleasure’ 컨셉 아래 카페의 테이블웨어와 오브제를 VMD 요소로 재해석하여 편안하면서도 몽환적인 공간 무드를 완성했습니다.",
-            6: "고객이 앉아서 자유롭게 제품을 테스트하고 터치업 서비스를 받을 수 있도록 구성하여 체류 시간을 늘리고 브랜드와의 접점을 확대하였습니다.",
+            6: "고객이 앉아서 자유롭게 제품을 테스트하고 터치업 서비스를 받을 수 있도록 구성하여 체류 시간을 늘리고 브랜드와의 접점을 확대했습니다.",
             7: "매장 안쪽에 각기 다른 테마의 콘텐츠 부스를 배치하여 고객의 동선을 확장하고, 사진 촬영과 SNS Live가 가능한 공간을 구성했습니다.",
             8: "카페 메뉴판에서 착안한 제품 '메뉴'를 각 테이블에 배치하여 여러 브랜드의 제품 특징을 쉽고 직관적으로 탐색할 수 있도록 했습니다.",
             9: "카페 오브제와 화장품 형태를 핸드 드로잉 패턴으로 개발하여 공간 컨셉을 확장하고, 일관된 그래픽과 패키지 디자인으로 연결했습니다."
@@ -722,6 +864,7 @@ const projectData = {
         title: "MAMONDE FLAGSHIP STORE",
         period: "2016.12 - 2018.12",
         role: "마몽드 플래그십스토어, 백화점 VMD",
+        scope: "플래그십스토어와 백화점에 특화된 VMD를 비롯해 집기와 제품별 오브제를 디자인했습니다.",
         desc: "마몽드 싱가폴 Ngee Ann City  플래그십 스토어 VMD 디자인은 브랜드의 핵심 가치인 꽃의 생명력과 아름다움을 매장 공간에 담아내는 데 중점을 두었습니다. 고객들이 브랜드의 철학을 직관적으로 경험할 수 있도록, 매장 내 각 조닝별로 압화, 드라이플라워, 조화 등을 활용해 꽃의 다양한 형태와 질감을 표현했습니다. 특히, 원료를 추출하는 과정을 오브제로 재해석하여 자연의 힘과 꽃의 에너지를 전달하는 데 집중했습니다. 매장 내부는 마몽드의 꽃을 압화 형태로 표현한 일러스트 벽지를 활용해 마몽드만의 ‘플라워 스튜디오’를 형상화한 공간으로 구성되었습니다. 또한, 메이크업 존에서는 마몽드의 대표 제품인 크레용 형태의 립 제품을 강조하기 위해 표구실, 화실 등을 연상시키는 집기와 오브제를 배치하여 차별화된 공간을 연출했습니다. 이러한 디자인은 브랜드의 정체성을 강화하고, 제품의 특성과 브랜드 아이덴티티를 직관적으로 전달하는 데 중요한 역할을 했습니다.",
         tasks: [
             "글로벌 플래그십스토어 오픈을 위한 신규 디자인 개발",
@@ -740,33 +883,67 @@ const projectData = {
             6: "대표 크레용 립 제품의 형태와 컬러를 강조하기 위해 표구실과 화실을 모티브로 한 차별화된 메이크업 존을 구성했습니다."
         }
     },
-    promotion_mbs: {
-        cat: "VMD (PROMOTION, MBS)",
-        title: "PROMOTION & MBS",
+    mbs: {
+        cat: "VMD (MBS)",
+        title: "MBS",
         period: "프로젝트별 상이",
-        role: "프로모션 및 MBS VMD",
-        desc: "2016년 말부터 다양한 브랜드의 VMD 디자인을 담당하며, IMC 글로리파이어와 프로모션 디스플레이를 기획하고 실행했습니다. 브랜드 신규 런칭 행사, 시즌별 디스플레이, 포디움 디자인 등 다양한 프로젝트를 통해 브랜드에 신선함을 더하고 주목도를 높이는 데 주력했습니다. 각 브랜드에서 보여주고자 하는 메시지를 시각적으로 효과적으로 전달해 고객의 관심을 끌고 브랜드 경험을 극대화하는 데 집중했습니다.\nMBS 채널에 적용할 때에도, 각 국가의 유통사별 특화된 디자인을 진행하여 브랜드가 글로벌 시장에서도 경쟁력을 가질 수 있도록 했습니다. 각국의 시장성과 고객 성향을 고려해 매장에 적합한 디스플레이 전략을 수립하고, 현지 제작 사양에 맞춰 유연하게 디자인을 변형해 실행했습니다.",
+        role: "국내외 멀티브랜드 스토어 VMD",
+        scope: "국내외 MBS 채널의 특성을 반영한 진열 구조, 브랜드존 및 프로모션 VMD를 기획하고 개발했습니다. 글로벌 신규 채널 론칭과 현지화 디자인을 전개하고, 생성형 AI를 활용한 비주얼 개발까지 디자인 영역을 확장했습니다.",
+        desc: "국내외 멀티브랜드 스토어의 유통 채널 특성과 고객 구매 환경을 고려한 VMD 디자인을 진행했습니다. 미국, 유럽, 영국, 호주, 중동 등 글로벌 시장의 신규 채널 론칭과 현지화 디자인을 통해 브랜드 아이덴티티의 일관성을 유지하면서 채널별 특화된 브랜드 경험을 구현했습니다.\n국내 MBS 채널에서는 유통사별 캠페인 컨셉과 제품 특성을 반영한 프로모션 VMD를 개발하고, 생성형 AI를 활용한 비주얼 제작을 실제 리테일 디자인에 적용하여 디자인 개발의 효율성을 높였습니다.",
         tasks: [
-            "글로벌 리테일 및 프로모션 공간 디자인 기획 및 개발",
-            "라네즈 중동 및 영국 진출을 위한 디자인 진행",
-            "글로벌 시장 특성을 반영한 현지화 디자인 전개",
-            "브랜드 컬러 및 디자인 시스템 개선",
-            "홀리데이 프로모션 및 주요 캠페인 VMD"
+            "국내외 MBS 채널 VMD 디자인 기획 및 개발",
+            "글로벌 신규 채널 론칭 및 현지화 디자인 전개",
+            "브랜드 컬러 및 디자인 시스템 정립",
+            "채널별 특화 프로모션 및 집기 디자인",
+            "AI 기반 비주얼 개발 및 매장 적용"
         ],
         contribution: [
             { label: "디자인 기획", val: 90 },
             { label: "VMD 디자인 개발", val: 100 }
         ],
-        accentColor: "#888888", // Neutral Slate
+        accentColor: "#888888",
         slidesCount: 9,
+        slideGaps: { 4: "200px", 6: "200px", 8: "200px" }, // 프로젝트가 바뀌는 지점: 올영픽(2-3) / 두바이 Sephora(4-5) / SPACE NK(6-7) / 글로벌 MBS(8-9)
         designPoints: {
-            2: "라네즈의 중동 Sephora 론칭을 위해 두바이몰 윈도우를 디자인하고,<br>립 슬리핑 마스크의 향과 컬러를 감각적으로 시각화해 제품 주목도를 높였습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2023년 3월 ~ 4월  |  프로모션 기간 : 2023년 5월</span>",
-            3: "라네즈 중동 세포라 진출을 위한 곤돌라 프로모션 디자인을 진행하였으며,<br>립 슬리핑 마스크와 워터 슬리핑 마스크를 균형 있게 구성하여 라네즈의 핵심 제품군이 직관적으로 인지되도록 디자인했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2023년 3월 ~ 4월  |  프로모션 기간 : 2023년 5월</span>",
-            4: "라네즈 브랜드의 영국 현지 MBS 채널인 SPACE NK 입점을 위한 Kingscross점 브랜드존을 디자인하였으며,<br>립슬리핑 마스크와 모델 비주얼을 강조하여 브랜드 아이덴티티를 효과적으로 전달했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2023년 2월 ~ 4월  |  프로모션 기간 : 2023년 4월</span>",
-            5: "라네즈 브랜드의 영국 현지 MBS 채널인 SPACE NK 입점을 위한 Westfield점 브랜드존을 디자인하였으며,<br>립슬리핑 마스크와 모델 비주얼을 강조하여 브랜드 아이덴티티를 효과적으로 전달했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2023년 2월 ~ 4월  |  프로모션 기간 : 2023년 4월</span>",
-            6: "글로벌 MBS의 브랜드 인지도를 높이기 위해 라네즈의 컬러와 디자인 시스템을 재정비하고,<br>미국·호주·유럽·중동의 국가별, 채널별 요구에 맞춰 확장했습니다.",
-            8: "AP BEAUTY의 2024 HOLIDAY PROMOTION은 아모레퍼시픽 본사 건축에서 영감을 받은 패턴 디자인으로 선물박스 슬리브를 디자인하였고, <br>AP BEAUTY의 3 Key Pillars를 상징하는 입체적인 삼각형 형태의 참 오너먼트를 디자인하여 쇼핑백 손잡이를 장식하였습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2024년 7월 ~ 10월  |  프로모션 기간 : 2024년 11월 ~ 2025년 1월</span>",
-            9: "사옥의 정육면체 형태에서 영감을 받아 큐브 패턴을 매장 VMD 디자인에 적용하고, <br>블랙 배경에 골드와 실버 포인트로 고급스러움과 세련미를 강조하며 브랜드의 연결과 소통 가치를 시각적으로 표현했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2024년 7월 ~ 10월  |  프로모션 기간 : 2024년 11월 ~ 2025년 1월</span>"
+            2: "헤라의 2026년 12월 올영픽에서는 올리브영 어워즈의 ‘Spotlight’ 컨셉을 반영하여 블랙 쿠션 파운데이션과 센슈얼 누드 글로스를 중심으로 프로모션 VMD를 디자인했습니다. 수상 제품의 주목도를 높이는 비주얼과 진열 구조를 개발하고, 매대 유형별 디자인을 전개하여 전국 127개 매장에 적용했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2026년 10월 ~ 11월  |  프로모션 기간 : 2026년 12월</span>",
+            3: "제한된 개발 일정 내 올리브영의 캠페인 컨셉에 대응하기 위해 기존 제품 이미지를 기반으로 생성형 AI를 활용하여 별도의 추가 촬영 없이 고해상도 캠페인 비주얼을 개발했습니다. 그린 컬러의 커튼과 하트 형태의 스포트라이트를 통해 수상 제품을 무대 위 주인공처럼 연출하고, 이를 실제 매장 VMD에 적용했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2026년 10월 ~ 11월  |  프로모션 기간 : 2026년 12월</span>",
+            4: "라네즈의 중동 Sephora 론칭을 위해 두바이몰 윈도우를 디자인하고,<br>립 슬리핑 마스크의 향과 컬러를 감각적으로 시각화해 제품 주목도를 높였습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2023년 3월 ~ 4월  |  프로모션 기간 : 2023년 5월</span>",
+            5: "라네즈 중동 세포라 진출을 위한 곤돌라 프로모션 디자인을 진행했으며,<br>립 슬리핑 마스크와 워터 슬리핑 마스크를 균형 있게 구성하여 라네즈의 핵심 제품군이 직관적으로 인지되도록 디자인했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2023년 3월 ~ 4월  |  프로모션 기간 : 2023년 5월</span>",
+            6: "라네즈 브랜드의 영국 현지 MBS 채널인 SPACE NK 입점을 위한 Kingscross점 브랜드존을 디자인했으며,<br>립슬리핑 마스크와 모델 비주얼을 강조하여 브랜드 아이덴티티를 효과적으로 전달했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2023년 2월 ~ 4월  |  프로모션 기간 : 2023년 4월</span>",
+            7: "라네즈 브랜드의 영국 현지 MBS 채널인 SPACE NK 입점을 위한 Westfield점 브랜드존을 디자인했으며,<br>립슬리핑 마스크와 모델 비주얼을 강조하여 브랜드 아이덴티티를 효과적으로 전달했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2023년 2월 ~ 4월  |  프로모션 기간 : 2023년 4월</span>",
+            8: "글로벌 MBS의 브랜드 인지도를 높이기 위해 라네즈의 컬러와 디자인 시스템을 재정비하고,<br>미국·호주·유럽·중동의 국가별, 채널별 요구에 맞춰 확장했습니다."
+        }
+    },
+    promotion: {
+        cat: "VMD (PROMOTION)",
+        title: "PROMOTION",
+        period: "프로젝트별 상이",
+        role: "국내외 프로모션 및 시즌별 캠페인 VMD",
+        scope: "브랜드별 캠페인과 시즌 프로모션의 VMD 디자인 방향을 수립하고, 공간 연출 및 브랜드 오브제를 개발했습니다. 국가별 매장 환경을 고려한 디자인 전개를 통해 일관된 글로벌 브랜드 경험을 구현했습니다.",
+        desc: "2016년부터 다양한 브랜드의 VMD 디자인을 담당하며 신규 제품 론칭, IMC 캠페인 및 시즌별 프로모션 디자인을 기획하고 실행했습니다. 브랜드별 캠페인 메시지와 제품의 디자인 컨셉을 공간, 글로리파이어 및 오브제로 시각화하여 차별화된 브랜드 경험을 구현했습니다.\n브랜드의 디자인 아이덴티티를 유지하면서 국가별 매장 유형과 운영 환경에 맞춰 디자인을 전개하고, 일관된 글로벌 프로모션 경험을 전달할 수 있는 VMD 디자인 가이드를 구축했습니다.",
+        tasks: [
+            "브랜드별 주요 캠페인 및 시즌별 프로모션 VMD 기획",
+            "캠페인 컨셉을 반영한 공간 연출 및 디자인 개발",
+            "글로리파이어 및 브랜드 오브제 디자인",
+            "브랜드 특성을 반영한 소재, 컬러 및 그래픽 개발",
+            "글로벌 프로모션 디자인 전개 및 가이드 개발"
+        ],
+        contribution: [
+            { label: "디자인 기획", val: 90 },
+            { label: "VMD 디자인 개발", val: 100 }
+        ],
+        accentColor: "#888888",
+        slidesCount: 5,
+        slideGaps: { 4: "200px" }, // 4: 다른 프로젝트로 바뀌는 지점 (기존 200px 유지)
+        storyLinks: {
+            2: "https://design.amorepacific.com/work/2026/hera/holiday-snow-waltz-collection/",
+            4: "https://design.amorepacific.com/work/2025/ap-beauty/holiday-campain-unveil-your-beauty-beyond/"
+        },
+        designPoints: {
+            2: "헤라의 2026 HOLIDAY PROMOTION에서는 발레 ‘호두까기 인형’의 눈송이 왈츠 장면에서 영감을 받은 컬렉션의 디자인 컨셉을 공간으로 확장했습니다. 제품에 사용된 반짝이는 네이비 패브릭과 네이비 트리, 실버 눈꽃 오브제를 활용하여 화려하면서도 절제된 홀리데이 무드를 구현했습니다. 한국·일본·태국의 매장 환경에 맞춰 디자인을 전개하여 일관된 글로벌 홀리데이 브랜드 경험을 구축했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2026년 8월 ~ 11월  |  프로모션 기간 : 2026년 11월 ~ 12월</span>",
+            3: "글로리파이어는 모델 비주얼과 홀리데이 컬렉션 제품을 함께 구성하고, 원형 프레임 안에 눈이 내려앉은 듯한 질감과 트리, 눈꽃 오브제를 더해 작은 겨울 풍경을 연출했습니다.<br>기프트존은 홀리데이 패키지와 제품을 함께 진열하여 연말 선물 구성을 강조하고, 패키지의 눈꽃 패턴을 입체 장식으로 확장하여 컬렉션과 공간의 시각적 통일성을 높였습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2026년 8월 ~ 11월  |  프로모션 기간 : 2026년 11월 ~ 12월</span>",
+            4: "AP BEAUTY의 2024 HOLIDAY PROMOTION은 아모레퍼시픽 본사 건축에서 영감을 받은 패턴 디자인으로 선물박스 슬리브를 디자인했고, <br>AP BEAUTY의 3 Key Pillars를 상징하는 입체적인 삼각형 형태의 참 오너먼트를 디자인하여 쇼핑백 손잡이를 장식했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2024년 7월 ~ 10월  |  프로모션 기간 : 2024년 11월 ~ 2025년 1월</span>",
+            5: "사옥의 정육면체 형태에서 영감을 받아 큐브 패턴을 매장 VMD 디자인에 적용하고, <br>블랙 배경에 골드와 실버 포인트로 고급스러움과 세련미를 강조하며 브랜드의 연결과 소통 가치를 시각적으로 표현했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2024년 7월 ~ 10월  |  프로모션 기간 : 2024년 11월 ~ 2025년 1월</span>"
         }
     },
     lirikos: {
@@ -774,6 +951,7 @@ const projectData = {
         title: "LIRIKOS",
         period: "2013.11 - 2014.10",
         role: "리리코스 제품 및 패키지 디자인, 브랜드북 기획",
+        scope: "제품 용기 신금형 및 패키지를 디자인하고, 브랜드북 구성과 편집 디자인을 담당했습니다.",
         desc: "리리코스의 메이크업과 옴므 제품 라인을 중심으로 신규 용기와 패키지 디자인을 개발하고, 브랜드 헤리티지를 체계화하는 브랜드북을 기획했습니다. 메이크업 전 라인은 바닷가의 조약돌에서 영감을 받은 부드럽고 유기적인 형태로 용기 금형을 새롭게 개발했습니다. 패키지의 정보 레이아웃과 소재를 재정비하고 지류 사양을 업그레이드하여 제품 전반의 통일감과 고급감을 강화했습니다. 리리코스 옴므는 B.I.의 가독성을 개선하고, 고가 라인인 마린 미라클의 신규 용기와 패키지를 개발했습니다. 무게감 있는 용기와 절제된 형태를 적용해 남성 프리미엄 스킨케어의 전문적이고 고급스러운 이미지를 표현했습니다. 브랜드북은 리리코스의 해양 원료와 브랜드 스토리를 일관된 이미지로 전달할 수 있도록 콘텐츠 구성, 편집 디자인, 촬영 방향을 함께 기획했습니다. 이를 통해 제품 디자인부터 브랜드 콘텐츠까지 연결되는 통합적인 시각 아이덴티티를 구축했습니다.",
         tasks: [
             "리리코스 메이크업 전 라인의 신금형 및 패키지 디자인",
@@ -793,7 +971,7 @@ const projectData = {
         accentColor: "#14B8A6", // Lirikos Teal
         slidesCount: 4,
         designPoints: {
-            2: "리리코스 메이크업 전제품을 새롭게 디자인했습니다. 해안가의 조약돌을 모티브로 용기 디자인을 진행하고 신금형 개발을 하였으며, 지류 패키지까지 전반적인 디자인을 완성했습니다.<br>패키지 정보 레이아웃과 지류 사양을 재정비하여 제품 간 통일감을 높이고 브랜드의 고급스러운 이미지를 강화했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2013년 11월 ~ 2014년 3월</span>",
+            2: "리리코스 메이크업 전제품을 새롭게 디자인했습니다. 해안가의 조약돌을 모티브로 용기 디자인을 진행하고 신금형을 개발했으며, 지류 패키지까지 전반적인 디자인을 완성했습니다.<br>패키지 정보 레이아웃과 지류 사양을 재정비하여 제품 간 통일감을 높이고 브랜드의 고급스러운 이미지를 강화했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2013년 11월 ~ 2014년 3월</span>",
             3: "리리코스 옴므 B.I.의 가독성을 개선하고, 무게감 있는 용기와 절제된 형태를 통해 마린 미라클 라인의 프리미엄 이미지를 구현했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2014년 4월 ~ 2014년 8월</span>",
             4: "해양 원료와 브랜드 스토리를 중심으로 브랜드북의 콘텐츠 구성, 편집 디자인 및 촬영 가이드를 기획하여 리리코스의 헤리티지를 일관되게 전달했습니다.<br><span style=\"font-size: 0.95rem; color: var(--text-secondary); display: block; margin-top: 12px; font-weight: normal;\">프로젝트 기간 : 2014년 3월 ~ 2014년 10월</span>"
         }
@@ -803,6 +981,7 @@ const projectData = {
         title: "MISE-EN-SCENE",
         period: "2014.11 - 2016.12",
         role: "미쟝센 로고타입 리디자인, 제품 및 패키지 디자인",
+        scope: "로고타입 리디자인, 용기 신금형과 패키지 그래픽 개발을 담당하고 제품 비주얼 촬영을 디렉팅했습니다.",
         desc: "미쟝센의 B.I. 정비와 주요 제품 라인의 용기 및 패키지 디자인을 담당하며, 브랜드 이미지와 매대 경쟁력을 강화하는 디자인을 수행했습니다. B.I. 전문 업체와 협업하여 기존 로고의 정체성은 유지하면서 헤어라인을 연상시키는 섬세한 디테일을 더하고, 글자의 형태와 균형을 정교하게 조정해 가독성과 세련미를 높였습니다. 대표 프로페셔널 라인은 경쟁 제품이 밀집된 마트 매대에서도 차별화될 수 있도록 새로운 용기 금형을 개발했습니다. 제품 기능별 정보 위계를 재정비하고 핵심 효능이 한눈에 인지되도록 그래픽을 구성해 제품 탐색과 선택의 편의성을 강화했습니다. 헬로버블 염모제는 ‘내가 쓰는 다이어리’ 컨셉 아래 손글씨를 활용한 그래픽과 새로운 컬러 시스템을 적용해 친근하고 트렌디한 이미지를 구축했습니다. 또한 염색 컬러별 헤어 표현이 명확하게 드러나도록 모델 촬영을 디렉팅하여 제품 선택에 필요한 시각 정보를 강화했습니다. 이를 통해 미쟝센의 브랜드 아이덴티티를 보다 세련되게 정비하고, 용기 형태부터 정보 구조와 비주얼까지 일관되게 연결되는 제품 디자인 시스템을 구축했습니다.",
         tasks: [
             "미쟝센 로고타입 리디자인",
@@ -830,7 +1009,8 @@ const projectData = {
         title: "LETTERS TO PUZZLE WOOD",
         period: "2025.12 - 2026.05",
         role: "Puzzle Wood 브랜드 세계관을 재해석한 수작업 기반 Art Creation Project",
-        desc: "캘리그라피와 드로잉을 활용해 브랜드 서사와 향의 감각을 시각화한 아트 콘텐츠 개발",
+        scope: "기획부터 캘리그라피, 드로잉 및 아트워크 제작까지 전 과정을 직접 수행했습니다.",
+        desc: "캘리그라피와 드로잉을 활용해 브랜드 서사와 향의 감각을 시각화한 아트 콘텐츠를 개발했습니다.",
         tasks: [
             "AI 이미지 생성이 보편화되는 시대 속, 손글씨와 드로잉의 가치를 재조명하는 아트워크 방향 수립",
             "Puzzle Wood의 소년 서사와 향의 감각을 재해석한 캘리그라피 및 수작업 드로잉",
@@ -1074,7 +1254,7 @@ scrambleElements.forEach((el) => {
 const revealElements = document.querySelectorAll(".scroll-reveal");
 const observerOptions = {
     root: null,
-    threshold: 0.08,
+    threshold: 0.01, // 목록이 길어져도 작은 화면에서 반드시 나타나도록 조정
     rootMargin: "0px 0px -40px 0px"
 };
 
@@ -1375,6 +1555,202 @@ if (radarCanvas) {
     requestAnimationFrame(drawRadar);
 }
 
+// 6.8. Gallery Media (images, videos and gray placeholders)
+function createMediaPlaceholder(id) {
+    const slot = mediaSlots[id];
+    const box = document.createElement("div");
+    box.className = "media-slot";
+    box.setAttribute("data-image-id", id);
+
+    const addLine = (text, className) => {
+        const line = document.createElement("span");
+        line.className = className;
+        line.innerText = text;
+        box.appendChild(line);
+    };
+    if (slot.type === "video") addLine("▶", "media-slot__play");
+    if (slot.showId) addLine(id, "media-slot__id");
+    addLine(slot.note, "media-slot__note");
+    if (slot.type === "video") addLine("MP4 파일 지정 필요", "media-slot__note");
+    return box;
+}
+
+// photo: 파일 경로 또는 mediaSlots의 ID. onRatio: 지정된 파일의 실제 비율이 다를 때 레이아웃 재계산
+function createGalleryMedia(photo, alt, ar, onRatio) {
+    const slot = mediaSlots[photo];
+    if (!slot) {
+        const img = document.createElement("img");
+        img.src = photo;
+        img.alt = alt;
+        img.loading = "lazy";
+        return img;
+    }
+
+    if (!slot.src) {
+        const box = createMediaPlaceholder(photo);
+        box.style.aspectRatio = ar;
+        return box;
+    }
+
+    const isVideo = slot.type === "video";
+    const media = document.createElement(isVideo ? "video" : "img");
+    media.setAttribute("data-image-id", photo);
+    if (isVideo) {
+        media.controls = true;
+        media.playsInline = true;
+        media.preload = "metadata";
+        if (slot.poster) media.poster = slot.poster;
+        if (slot.autoplay) {
+            // 브라우저는 음소거된 영상만 자동재생을 허용
+            media.muted = true;
+            media.autoplay = true;
+            media.loop = true;
+        }
+        media.setAttribute("aria-label", slot.note);
+    } else {
+        media.alt = alt;
+        media.loading = "lazy";
+    }
+    if (slot.fixedFrame) {
+        media.classList.add("media-fixed-frame");
+    }
+    media.style.aspectRatio = ar;
+    media.addEventListener(isVideo ? "loadedmetadata" : "load", () => {
+        const ratio = isVideo ? media.videoWidth / media.videoHeight : media.naturalWidth / media.naturalHeight;
+        if (!slot.fixedFrame && ratio && Math.abs(ratio - ar) > 0.005) onRatio(ratio);
+    });
+    media.addEventListener("error", () => {
+        const box = createMediaPlaceholder(photo);
+        box.style.cssText = media.style.cssText;
+        media.replaceWith(box);
+    });
+    media.src = slot.src;
+    return media;
+}
+
+function buildPhotoGrid(pageMeta, alt) {
+    const container = document.createElement("div");
+    container.className = "slide-photos-container";
+
+    const grid = document.createElement("div");
+    grid.className = "photos-layout-grid";
+    grid.setAttribute("data-count", pageMeta.photos.length);
+
+    const photosCount = pageMeta.photos.length;
+    const ars = pageMeta.ars || [];
+    const gap = pageMeta.gap !== undefined ? pageMeta.gap : 16;
+    grid.style.gap = `${gap}px`;
+
+    // Group images into rows based on layout design
+    let rows = [];
+    if (pageMeta.rows) {
+        rows = pageMeta.rows;
+    } else if (photosCount === 1) {
+        rows = [[0]];
+    } else if (photosCount === 2) {
+        rows = [[0, 1]];
+    } else if (photosCount === 3) {
+        rows = [[0, 1, 2]];
+    } else if (photosCount === 4) {
+        rows = [[0, 1], [2, 3]];
+    } else if (photosCount === 5) {
+        rows = [[0, 1], [2, 3, 4]];
+    } else {
+        for (let idx = 0; idx < photosCount; idx += 3) {
+            const row = [];
+            for (let j = 0; j < 3 && idx + j < photosCount; j++) {
+                row.push(idx + j);
+            }
+            rows.push(row);
+        }
+    }
+
+    // Pre-calculate exact width styles for each image
+    const indexStyles = {};
+    rows.forEach(row => {
+        const N = row.length;
+        const sumOfArs = row.reduce((sum, imgIdx) => sum + (ars[imgIdx] || 1.5), 0);
+        row.forEach(imgIdx => {
+            const ar = ars[imgIdx] || 1.5;
+            const widthPct = `calc((100% - ${(N - 1) * gap}px) * ${ar} / ${sumOfArs})`;
+            indexStyles[imgIdx] = {
+                width: widthPct,
+                flex: `0 0 ${widthPct}`
+            };
+        });
+    });
+
+    pageMeta.photos.forEach((photoPath, idx) => {
+        const img = createGalleryMedia(photoPath, alt, ars[idx] || 1.5, (ratio) => {
+            ars[idx] = ratio;
+            container.replaceWith(buildPhotoGrid(pageMeta, alt));
+        });
+
+        const styleRule = indexStyles[idx];
+        if (styleRule) {
+            img.style.width = styleRule.width;
+            img.style.flex = styleRule.flex;
+        }
+
+        grid.appendChild(img);
+    });
+
+    container.appendChild(grid);
+    return container;
+}
+
+// 좌측 원천 이미지 1장 → 우측 비주얼 2장(상·하). 좌우 전체 높이가 같도록 원본 비율로 열 너비를 계산
+function buildSourceToVisual(pageMeta, alt) {
+    const container = document.createElement("div");
+    container.className = "slide-photos-container";
+
+    const ars = pageMeta.ars;
+    const columnGap = 64;
+    const gap = 16;
+    const K = (1 / ars[1]) + (1 / ars[2]);
+    const rightWidth = `calc((100% - ${columnGap + gap * ars[0]}px) / ${1 + ars[0] * K})`;
+
+    const layout = document.createElement("div");
+    layout.className = "source-to-visual";
+    layout.style.gridTemplateColumns = `minmax(0, 1fr) ${columnGap}px ${rightWidth}`;
+
+    const createColumn = (caption, indexes) => {
+        const col = document.createElement("div");
+        col.className = "source-to-visual__col";
+        const label = document.createElement("span");
+        label.className = "source-to-visual__caption";
+        label.innerText = caption;
+        col.appendChild(label);
+        indexes.forEach((idx) => {
+            col.appendChild(createGalleryMedia(pageMeta.photos[idx], `${alt} ${caption}`, ars[idx], (ratio) => {
+                ars[idx] = ratio;
+                container.replaceWith(buildSourceToVisual(pageMeta, alt));
+            }));
+        });
+        return col;
+    };
+
+    const arrow = document.createElement("span");
+    arrow.className = "source-to-visual__arrow";
+    arrow.setAttribute("aria-hidden", "true");
+
+    layout.appendChild(createColumn("SOURCE IMAGE", [0]));
+    layout.appendChild(arrow);
+    layout.appendChild(createColumn("AI VISUAL DEVELOPMENT", [1, 2]));
+    container.appendChild(layout);
+    return container;
+}
+
+// Thumbnails of new projects use the same slots
+function renderThumbSlots() {
+    document.querySelectorAll("[data-thumb-slot]").forEach((wrapper) => {
+        const id = wrapper.getAttribute("data-thumb-slot");
+        const title = wrapper.closest(".project-row").querySelector(".project-row__title").innerText;
+        wrapper.replaceChildren(createGalleryMedia(id, title, 1.6, () => { }));
+    });
+}
+renderThumbSlots();
+
 // 7. Case Study Drawer & Dynamic Accent Binding
 const drawer = document.getElementById("case-study-drawer");
 const drawerCloseBtn = drawer.querySelector(".drawer__close-btn");
@@ -1384,31 +1760,45 @@ const drawerCat = document.getElementById("drawer-project-cat");
 const drawerTitle = document.getElementById("drawer-project-title");
 const drawerPeriod = document.getElementById("drawer-period");
 const drawerRole = document.getElementById("drawer-role");
+const drawerScope = document.getElementById("drawer-scope");
 const drawerDesc = document.getElementById("drawer-desc");
 const drawerTasks = document.getElementById("drawer-tasks");
 const drawerContribution = document.getElementById("drawer-contribution");
 
 let currentProjectKey = "";
+let listScrollY = 0; // 상세페이지를 열기 전 목록 위치
 
 // Project Card Clicks
-const projectRows = document.querySelectorAll(".project-row");
-projectRows.forEach((row) => {
-    row.addEventListener("click", (e) => {
-        e.preventDefault();
-        const projectKey = row.getAttribute("data-project");
-        const externalLink = row.getAttribute("data-external-link");
-        if (externalLink) {
-            window.open(externalLink, "_blank");
-            return;
-        }
-        if (projectKey === "ap_beauty_wordmark") {
-            window.open("https://design.amorepacific.com/work/2026/ap-beauty/wordmark/", "_blank");
-        } else if (projectKey === "letters_to_puzzle_wood") {
-            window.open("https://design.amorepacific.com/work/2026/amorepacific/letters-to-puzzle-wood-art-creation-project/", "_blank");
-        } else {
-            window.location.hash = "project-" + projectKey;
-        }
+const projectsList = document.getElementById("projects-list");
+projectsList.addEventListener("click", (e) => {
+    const row = e.target.closest(".project-row");
+    if (!row) return;
+    e.preventDefault();
+    row.blur();
+    const projectKey = row.getAttribute("data-project");
+    const externalLink = row.getAttribute("data-external-link");
+    if (externalLink) {
+        window.open(externalLink, "_blank");
+        return;
+    }
+    if (projectKey === "ap_beauty_wordmark") {
+        window.open("https://design.amorepacific.com/work/2026/ap-beauty/wordmark/", "_blank");
+    } else if (projectKey === "letters_to_puzzle_wood") {
+        window.open("https://design.amorepacific.com/work/2026/amorepacific/letters-to-puzzle-wood-art-creation-project/", "_blank");
+    } else {
+        window.location.hash = "project-" + projectKey;
+    }
+});
+
+// Keyboard access: Tab으로 프로젝트에 이동하고 Enter로 열기 (링크 태그 없이 기존 제목 스타일 유지)
+function enableKeyboardAccess() {
+    projectsList.querySelectorAll(".project-row").forEach((row) => {
+        row.tabIndex = 0;
     });
+}
+enableKeyboardAccess();
+projectsList.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.classList.contains("project-row")) e.target.click();
 });
 
 function openProjectDrawer(key) {
@@ -1429,6 +1819,7 @@ function openProjectDrawer(key) {
     drawerTitle.innerText = data.title;
     drawerPeriod.innerText = data.period;
     drawerRole.innerText = data.role;
+    drawerScope.innerText = data.scope;
     drawerDesc.innerText = data.desc;
 
     // Render Stores list if exists (below OVERVIEW with gray line)
@@ -1546,11 +1937,8 @@ function openProjectDrawer(key) {
         const slide = document.createElement("div");
         slide.className = "gallery-slide";
 
-        if (key === "promotion_mbs" && i === 8) {
-            slide.style.marginTop = "200px";
-        }
-        if (key === "ap_beauty" && i === 20) {
-            slide.style.marginTop = "100px";
+        if (data.slideGaps && data.slideGaps[i]) {
+            slide.style.marginTop = data.slideGaps[i];
         }
 
         const pageMeta = (imageMetadata[key] && imageMetadata[key][i]) ? imageMetadata[key][i] : null;
@@ -1946,75 +2334,10 @@ function openProjectDrawer(key) {
                 grid.appendChild(col3);
                 container.appendChild(grid);
                 slide.appendChild(container);
+            } else if (pageMeta.type === "source-to-visual") {
+                slide.appendChild(buildSourceToVisual(pageMeta, data.title));
             } else if (pageMeta.type === "grid" || pageMeta.type === "single") {
-                const container = document.createElement("div");
-                container.className = "slide-photos-container";
-
-                const grid = document.createElement("div");
-                grid.className = "photos-layout-grid";
-                grid.setAttribute("data-count", pageMeta.photos.length);
-
-                const photosCount = pageMeta.photos.length;
-                const ars = pageMeta.ars || [];
-                const gap = pageMeta.gap !== undefined ? pageMeta.gap : 16;
-                grid.style.gap = `${gap}px`;
-
-                // Group images into rows based on layout design
-                let rows = [];
-                if (pageMeta.rows) {
-                    rows = pageMeta.rows;
-                } else if (photosCount === 1) {
-                    rows = [[0]];
-                } else if (photosCount === 2) {
-                    rows = [[0, 1]];
-                } else if (photosCount === 3) {
-                    rows = [[0, 1, 2]];
-                } else if (photosCount === 4) {
-                    rows = [[0, 1], [2, 3]];
-                } else if (photosCount === 5) {
-                    rows = [[0, 1], [2, 3, 4]];
-                } else {
-                    for (let idx = 0; idx < photosCount; idx += 3) {
-                        const row = [];
-                        for (let j = 0; j < 3 && idx + j < photosCount; j++) {
-                            row.push(idx + j);
-                        }
-                        rows.push(row);
-                    }
-                }
-
-                // Pre-calculate exact width styles for each image
-                const indexStyles = {};
-                rows.forEach(row => {
-                    const N = row.length;
-                    const sumOfArs = row.reduce((sum, imgIdx) => sum + (ars[imgIdx] || 1.5), 0);
-                    row.forEach(imgIdx => {
-                        const ar = ars[imgIdx] || 1.5;
-                        const widthPct = `calc((100% - ${(N - 1) * gap}px) * ${ar} / ${sumOfArs})`;
-                        indexStyles[imgIdx] = {
-                            width: widthPct,
-                            flex: `0 0 ${widthPct}`
-                        };
-                    });
-                });
-
-                pageMeta.photos.forEach((photoPath, idx) => {
-                    const img = document.createElement("img");
-                    img.src = photoPath;
-                    img.alt = `${data.title} Page ${i}`;
-                    img.loading = "lazy";
-
-                    const styleRule = indexStyles[idx];
-                    if (styleRule) {
-                        img.style.width = styleRule.width;
-                        img.style.flex = styleRule.flex;
-                    }
-
-                    grid.appendChild(img);
-                });
-
-                container.appendChild(grid);
-                slide.appendChild(container);
+                slide.appendChild(buildPhotoGrid(pageMeta, `${data.title} Page ${i}`));
             } else {
                 slide.classList.add("gallery-slide--legacy");
                 const img = document.createElement("img");
@@ -2032,72 +2355,12 @@ function openProjectDrawer(key) {
             slide.appendChild(img);
         }
 
-        // Append design story link below the first image of AP Beauty project (Slide 3)
-        if (key === "ap_beauty" && i === 3) {
+        // Append design story link below the image container (above the design point)
+        if (data.storyLinks && data.storyLinks[i]) {
             const linkContainer = document.createElement("div");
             linkContainer.className = "design-story-link-container";
             linkContainer.innerHTML = `
-                <a href="https://design.amorepacific.com/work/2024/ap-beauty/beauty-new-s-i-design/" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="design-story-link">디자인 스토리 상세 보기 : Amorepacific Creatives<svg class="link-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-left: 4px; transition: transform 0.2s ease;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
-            `;
-            slide.appendChild(linkContainer);
-        }
-        // Append design story link below the first image of Aritaum Shanghai project (Slide 2)
-        if (key === "aritaum_shanghai" && i === 2) {
-            const linkContainer = document.createElement("div");
-            linkContainer.className = "design-story-link-container";
-            linkContainer.innerHTML = `
-                <a href="https://design.amorepacific.com/work/2020/aritaum/aritaum-shanghai/" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="design-story-link">디자인 스토리 상세 보기 : Amorepacific Creatives<svg class="link-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-left: 4px; transition: transform 0.2s ease;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
-            `;
-            slide.appendChild(linkContainer);
-        }
-        // Append design story link above the design point of Promotion & MBS project (Slide 8)
-        if (key === "promotion_mbs" && i === 8) {
-            const linkContainer = document.createElement("div");
-            linkContainer.className = "design-story-link-container";
-            linkContainer.innerHTML = `
-                <a href="https://design.amorepacific.com/work/2025/ap-beauty/holiday-campain-unveil-your-beauty-beyond/" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="design-story-link">디자인 스토리 상세 보기 : Amorepacific Creatives<svg class="link-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-left: 4px; transition: transform 0.2s ease;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
-            `;
-            slide.appendChild(linkContainer);
-        }
-        // Append design story link below Slide 12 of AP Beauty project (MD Upgrade)
-        if (key === "ap_beauty" && i === 12) {
-            const linkContainer = document.createElement("div");
-            linkContainer.className = "design-story-link-container";
-            linkContainer.innerHTML = `
-                <a href="https://design.amorepacific.com/work/2026/ap-beauty/si-design-upgrade/" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="design-story-link">디자인 스토리 상세 보기 : Amorepacific Creatives<svg class="link-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-left: 4px; transition: transform 0.2s ease;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
-            `;
-            slide.appendChild(linkContainer);
-        }
-        // Append design story link below Slide 21 of AP Beauty project (Rejuvenating Booster Shot MD Serum)
-        if (key === "ap_beauty" && i === 21) {
-            const linkContainer = document.createElement("div");
-            linkContainer.className = "design-story-link-container";
-            linkContainer.innerHTML = `
-                <a href="https://design.amorepacific.com/work/2026/ap-beauty/retail-design-for-the-launch-of-rejuvenating-booster-shot-md-serum/" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="design-story-link">디자인 스토리 상세 보기 : Amorepacific Creatives<svg class="link-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-left: 4px; transition: transform 0.2s ease;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
-            `;
-            slide.appendChild(linkContainer);
-        }
-        // Append design story link below the first image of AP Beauty Wordmark project (Slide 2)
-        if (key === "ap_beauty_wordmark" && i === 2) {
-            const linkContainer = document.createElement("div");
-            linkContainer.className = "design-story-link-container";
-            linkContainer.innerHTML = `
-                <a href="https://design.amorepacific.com/work/2026/ap-beauty/wordmark/" 
+                <a href="${data.storyLinks[i]}" 
                    target="_blank" 
                    rel="noopener noreferrer" 
                    class="design-story-link">디자인 스토리 상세 보기 : Amorepacific Creatives<svg class="link-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-left: 4px; transition: transform 0.2s ease;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
@@ -2120,6 +2383,9 @@ function openProjectDrawer(key) {
     }
 
     // Open Drawer & Reset Scroll position to top
+    if (!drawer.classList.contains("active")) {
+        listScrollY = window.scrollY;
+    }
     drawer.classList.add("active");
     document.body.style.overflow = "hidden"; // Prevent background scrolling
 
@@ -2160,6 +2426,12 @@ function closeProjectDrawerInternal() {
     drawer.classList.remove("active");
     drawer.removeAttribute("data-project-key");
     document.body.style.overflow = ""; // Enable background scrolling
+    if (Math.abs(window.scrollY - listScrollY) > 1) {
+        window.scrollTo({ top: listScrollY, behavior: "instant" });
+    }
+
+    // Stop any playing video and release it
+    galleryWrapper.querySelectorAll("video").forEach((video) => video.pause());
 
     // Reset accent color
     document.documentElement.style.removeProperty("--brand-accent");
@@ -2195,7 +2467,12 @@ window.addEventListener("keydown", (e) => {
 function checkHashAndRoute() {
     const hash = window.location.hash;
     if (hash.startsWith("#project-")) {
-        const key = hash.replace("#project-", "");
+        let key = hash.replace("#project-", "");
+        if (key === "promotion_mbs") {
+            // 기존에 공유된 통합 URL은 MBS로 연결
+            key = "mbs";
+            history.replaceState(null, null, "#project-mbs");
+        }
         if (projectData[key]) {
             if (key === "ap_beauty_wordmark") {
                 // Clear the hash to prevent drawer issues and open in new tab
@@ -2224,6 +2501,50 @@ window.addEventListener("hashchange", checkHashAndRoute);
 
 // Run router immediately on load
 checkHashAndRoute();
+
+// 7.5. Project Filter & LIST / GRID View
+const projectsControls = document.getElementById("projects-controls");
+const projectView = { filter: "all", view: "list" };
+
+function applyProjectView() {
+    projectsList.setAttribute("data-view", projectView.view);
+
+    let lastVisible = null;
+    projectsList.querySelectorAll(".project-row").forEach((row) => {
+        const tags = row.getAttribute("data-tags").split(" ");
+        row.hidden = projectView.filter !== "all" && !tags.includes(projectView.filter);
+        row.classList.remove("is-last");
+        if (!row.hidden) lastVisible = row;
+    });
+    if (lastVisible) lastVisible.classList.add("is-last");
+
+    projectsControls.querySelectorAll("button").forEach((button) => {
+        const active = button.dataset.filter === projectView.filter || button.dataset.view === projectView.view;
+        button.setAttribute("aria-pressed", String(active));
+    });
+
+    // 컨트롤이 상단에 고정된 상태에서 바꾸면 결과의 첫 프로젝트부터 보이도록 이동
+    const overlap = projectsControls.getBoundingClientRect().bottom - projectsList.getBoundingClientRect().top;
+    if (overlap > 1) {
+        window.scrollTo({ top: window.scrollY - overlap, behavior: "instant" });
+    }
+}
+
+projectsControls.addEventListener("click", (e) => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    if (button.dataset.filter) projectView.filter = button.dataset.filter;
+    if (button.dataset.view) projectView.view = button.dataset.view;
+    applyProjectView();
+});
+applyProjectView();
+
+function syncControlsState() {
+    const overlap = projectsControls.getBoundingClientRect().bottom - projectsList.getBoundingClientRect().top;
+    projectsControls.classList.toggle("is-stuck", overlap > 1);
+}
+syncControlsState();
+window.addEventListener("scroll", syncControlsState, { passive: true });
 
 // 8. Experience Career Calculator (Start date: July 2012)
 function calculateExperience() {
@@ -2255,7 +2576,8 @@ function initHeroInteractions() {
     if (!introContainer || !rotatingCircle) return;
 
     if (heroSection) {
-        heroSection.addEventListener("click", () => {
+        heroSection.addEventListener("click", (e) => {
+            if (e.target.closest("a")) return;
             const aboutSection = document.getElementById("about");
             if (aboutSection) {
                 aboutSection.scrollIntoView({ behavior: "smooth" });
@@ -2301,25 +2623,18 @@ function initHeroInteractions() {
 }
 initHeroInteractions();
 
-// 10. Smart Scroll Header: Keep header fixed, apply color toggle below hero section
-function initScrollHeader() {
-    const headerEl = document.querySelector(".header");
+// 10. Back-to-top Button: HERO를 지난 뒤부터 표시
+function initToTopButton() {
+    const button = document.getElementById("to-top-btn");
     const heroSection = document.getElementById("hero");
 
-    if (!headerEl) return;
+    const sync = () => button.classList.toggle("is-visible", window.scrollY > heroSection.offsetHeight - 80);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
 
-    window.addEventListener("scroll", () => {
-        const currentScrollY = window.scrollY;
-        const heroHeight = heroSection ? heroSection.offsetHeight : window.innerHeight;
-
-        // Scrolled-in State: Apply blur filter and change font colors to black below hero
-        if (currentScrollY > heroHeight - 80) {
-            headerEl.classList.add("header--scrolled");
-        } else {
-            headerEl.classList.remove("header--scrolled");
-        }
-    }, { passive: true });
+    button.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 }
-initScrollHeader();
-
-
+initToTopButton();

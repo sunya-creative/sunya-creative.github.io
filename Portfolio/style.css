@@ -379,7 +379,7 @@ a, button {
 @media (max-width: 768px) {
     .intro-text {
         font-weight: 800;
-        font-size: clamp(2.6rem, 7.15vh, 4.42rem) !important; /* Increased to 130% of original mobile size */
+        font-size: min(clamp(2.6rem, 7.15vh, 4.42rem), 12vw) !important; /* 12vw: 가장 긴 단어(TOUCHPOINT)가 화면 폭을 넘지 않는 상한 */
         line-height: 1.15 !important;
         letter-spacing: 0.045em !important; /* 1.5x letter spacing maintained on mobile */
     }
